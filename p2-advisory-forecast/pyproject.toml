@@ -1,0 +1,25 @@
+[project]
+name = "p2-advisory-forecast"
+version = "1.0.0"
+description = "Forecasting which popular PyPI packages receive a new security advisory in the next six months (scikit-learn)."
+requires-python = ">=3.11"
+readme = "README.md"
+dependencies = [
+  "numpy>=2.0", "pandas>=2.2", "pyarrow>=15", "scipy>=1.11", "scikit-learn>=1.10",
+  "matplotlib>=3.8", "joblib>=1.3", "packaging>=23", "PyYAML>=6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+addopts = "-q"

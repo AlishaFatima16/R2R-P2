@@ -1,0 +1,35 @@
+# All settings in one place. No secrets are needed by this project.
+data:
+  export_dir: data/raw/r2r_export/packages
+  manifest: data/raw/r2r_export/MANIFEST.json
+  panel_path: data/processed/panel_v1.parquet
+  # The export was generated on this date; labels are only complete up to here.
+  export_date: "2026-11-15"
+
+panel:
+  first_snapshot: "2015-01-01"
+  last_snapshot: "2026-04-01"      # last quarter whose 6-month label window ends before export_date
+  horizon_months: 6
+
+splits:
+  population: A                    # primary analysis: Tier A (not selected on the outcome)
+  cv_val_starts: ["2020-01-01", "2021-01-01", "2022-01-01", "2023-01-01"]
+  train_end: "2023-07-01"          # last training snapshot (2023-Q4 is purged)
+  test_start: "2024-01-01"
+  test_end: "2025-04-01"           # test = 2024-Q1 .. 2025-Q2 (labels end before the 2026 spike)
+  stress_start: "2025-07-01"
+  stress_end: "2026-04-01"         # stress test = 2025-Q3 .. 2026-Q2
+
+search:
+  n_iter: 40
+  random_state: 42
+  scoring: average_precision
+
+evaluation:
+  top_k: 10
+  n_bootstrap: 1000
+  random_state: 42
+
+outputs:
+  model_path: models/model.joblib
+  reports_dir: reports
