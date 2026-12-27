@@ -6,3 +6,4 @@ __pycache__/
 .ruff_cache/
 # Left behind only if a build is killed half way
 outputs/.panel.*
+outputs/models/

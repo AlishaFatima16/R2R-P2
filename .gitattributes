@@ -1,5 +1,3 @@
 # The vendored export is checksummed byte for byte. Git must never rewrite its line endings.
 data/r2r_export/** -text
 outputs/panel/** -text
-
-p2-advisory-forecast/data/raw/r2r_export/** -text
