@@ -1,11 +1,14 @@
-# Project 2: Forecasting future security advisories
+# R2R Project 2: Data Pipeline and Panel Construction
+
+Contribution by [MuhammadSubhan404x](https://github.com/MuhammadSubhan404x) (Member B) to
+**Project 2: Forecasting Future Security Advisories**.
 
 Which popular PyPI packages are more likely to receive a new security advisory in the next six
 months?
 
-This folder currently contains **Member B's component: the data pipeline and panel**. It turns the
-committed R2R export into a package-quarter dataset for modelling (Member C) and evaluation
-(Member D).
+This repository contains **Member B's component**. It turns the data export committed in the
+[R2R project](https://github.com/AlishaFatima16/R2R) into a package-quarter dataset for modelling
+(Member C) and evaluation (Member D).
 
 **Start here:** [docs/panel_and_feature_spec.md](docs/panel_and_feature_spec.md) defines every
 column, the label, the leakage controls, how to use the panel, and its limits.
