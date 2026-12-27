@@ -1,0 +1,21 @@
+# Settings for the modelling and evaluation stage (python -m advisory_model run).
+# The panel itself is configured in panel.toml and built by advisory_panel.
+
+[splits]
+population = "A"                 # primary analysis: Tier A (not selected on the outcome)
+cv_val_starts = ["2020-01-01", "2021-01-01", "2022-01-01", "2023-01-01"]
+train_end = "2023-07-01"         # last training snapshot; its label window ends 2024-01-01
+test_start = "2024-01-01"
+test_end = "2025-04-01"          # test = 2024-Q1 .. 2025-Q2 (label windows close before 2026)
+stress_start = "2025-07-01"
+stress_end = "2026-04-01"        # stress test = 2025-Q3 .. 2026-Q2 (2026 advisory spike)
+
+[search]
+n_iter = 40
+random_state = 42
+scoring = "average_precision"
+
+[evaluation]
+top_k = 10
+n_bootstrap = 1000
+random_state = 42
