@@ -1,19 +1,31 @@
-# R2R Project 2: Data Pipeline and Panel Construction
-
-Contribution by [MuhammadSubhan404x](https://github.com/MuhammadSubhan404x) (Member B) to
-**Project 2: Forecasting Future Security Advisories**.
+# R2R Project 2: Forecasting Future Security Advisories
 
 Which popular PyPI packages are more likely to receive a new security advisory in the next six
-months?
+months? This project uses each package's advisory history and release activity to prioritise
+packages for security review. Its data comes from the
+[R2R project](https://github.com/AlishaFatima16/R2R).
 
-This repository contains **Member B's component**. It turns the data export committed in the
-[R2R project](https://github.com/AlishaFatima16/R2R) into a package-quarter dataset for modelling
-(Member C) and evaluation (Member D).
+## Team and ownership
+
+| Component | Owner | Status |
+|---|---|---|
+| Research design, data audit and leakage specification | Alisha | To be added |
+| **Data pipeline and panel construction** | [MuhammadSubhan404x](https://github.com/MuhammadSubhan404x) (Member B) | Complete |
+| Modelling, baselines and model selection | Member C | To be added |
+| Evaluation, interpretation and project reporting | Member D | To be added |
 
 **Start here:** [docs/panel_and_feature_spec.md](docs/panel_and_feature_spec.md) defines every
 column, the label, the leakage controls, how to use the panel, and its limits.
 
-## Run it
+## Working together
+
+- Work on your own branch and open a pull request into `main`.
+- Do not edit `data/r2r_export/`: every build checks it against its checksums.
+- Do not save files in `outputs/panel/`: each build replaces the whole folder. Use another folder,
+  such as `outputs/models/` or `outputs/evaluation/`.
+- Add the libraries you need to `pyproject.toml`.
+
+## Build the panel
 
 Requires Python 3.11 or newer. From this folder, in PowerShell:
 
@@ -33,7 +45,7 @@ from advisory_panel import feature_columns, load_panel
 panel = load_panel()   # Tier A
 ```
 
-## Layout
+## Layout of the data pipeline
 
 | Path | Purpose |
 |---|---|
