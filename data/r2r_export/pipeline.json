@@ -1,0 +1,391 @@
+{
+  "schema": 1,
+  "generated_at": "2026-11-15T15:05:47Z",
+  "run_id": 11,
+  "is_sample": false,
+  "repo_url": "https://github.com/AlishaFatima16/R2R",
+  "run": {
+    "id": 11,
+    "status": "succeeded",
+    "started_at": "2026-11-15T13:31:55Z",
+    "finished_at": "2026-11-15T13:41:02Z",
+    "duration_s": 547.8,
+    "git_commit": "dc30a79bd9",
+    "config_hash": "905e540865b8",
+    "notes": "full1: 8700 raw lines, 4 quarantined, 0 fetch failures"
+  },
+  "stages": [
+    {
+      "key": "extract",
+      "label": "Extract",
+      "caption": "PyPI JSON, OSV, deps.dev to raw files",
+      "status": "ok",
+      "metrics": [
+        {
+          "label": "responses saved, all runs",
+          "value": 8657
+        },
+        {
+          "label": "HTTP 200",
+          "value": 8608
+        },
+        {
+          "label": "404 / other",
+          "value": 49
+        }
+      ]
+    },
+    {
+      "key": "validate",
+      "label": "Validate",
+      "caption": "Pydantic contracts per response",
+      "status": "warn",
+      "metrics": [
+        {
+          "label": "passed, all runs",
+          "value": 8604
+        },
+        {
+          "label": "quarantined records (this run)",
+          "value": 4
+        },
+        {
+          "label": "responses rejected (this run)",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "key": "transform",
+      "label": "Transform",
+      "caption": "pandas frames in loader shape",
+      "status": "ok",
+      "metrics": [
+        {
+          "label": "package rows",
+          "value": 1166
+        },
+        {
+          "label": "release rows",
+          "value": 20384
+        },
+        {
+          "label": "quarantined here",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "key": "load",
+      "label": "Load",
+      "caption": "PostgreSQL upserts, one transaction",
+      "status": "ok",
+      "metrics": [
+        {
+          "label": "release rows",
+          "value": 20384
+        },
+        {
+          "label": "dependency rows",
+          "value": 77238
+        },
+        {
+          "label": "vulnerability rows",
+          "value": 2422
+        }
+      ],
+      "note": null
+    }
+  ],
+  "sources": [
+    {
+      "source": "depsdev",
+      "responses": 4230,
+      "ok": 4181,
+      "not_found": 49,
+      "other_status": 0
+    },
+    {
+      "source": "osv",
+      "responses": 77,
+      "ok": 77,
+      "not_found": 0,
+      "other_status": 0
+    },
+    {
+      "source": "pypi_json",
+      "responses": 4350,
+      "ok": 4350,
+      "not_found": 0,
+      "other_status": 0
+    }
+  ],
+  "sources_scope": "all runs",
+  "quarantine": {
+    "total": 4,
+    "by_reason": [
+      {
+        "reason": "missing_field",
+        "count": 0
+      },
+      {
+        "reason": "type_error",
+        "count": 0
+      },
+      {
+        "reason": "invalid_timestamp",
+        "count": 0
+      },
+      {
+        "reason": "malformed_identifier",
+        "count": 0
+      },
+      {
+        "reason": "unexpected_structure",
+        "count": 0
+      },
+      {
+        "reason": "empty_body",
+        "count": 0
+      },
+      {
+        "reason": "duplicate_conflict",
+        "count": 0
+      },
+      {
+        "reason": "invalid_value",
+        "count": 4
+      }
+    ],
+    "by_stage": {
+      "validate": 4
+    },
+    "samples": [
+      {
+        "id": 20,
+        "raw_object_id": 3645,
+        "stage": "validate",
+        "reason": "invalid_value",
+        "field_path": "nodes",
+        "message": "Value error, nodes must contain the root node"
+      },
+      {
+        "id": 19,
+        "raw_object_id": 2174,
+        "stage": "validate",
+        "reason": "invalid_value",
+        "field_path": "nodes",
+        "message": "Value error, nodes must contain the root node"
+      },
+      {
+        "id": 18,
+        "raw_object_id": 2007,
+        "stage": "validate",
+        "reason": "invalid_value",
+        "field_path": "nodes",
+        "message": "Value error, nodes must contain the root node"
+      },
+      {
+        "id": 17,
+        "raw_object_id": 1656,
+        "stage": "validate",
+        "reason": "invalid_value",
+        "field_path": "nodes",
+        "message": "Value error, nodes must contain the root node"
+      }
+    ]
+  },
+  "quality": {
+    "ran": true,
+    "passed": 8,
+    "failed": 0,
+    "results": [
+      {
+        "check": "advisory_has_publication_date",
+        "dimension": "completeness",
+        "table": "vulnerability",
+        "value": 1,
+        "threshold": 0.99,
+        "passed": true
+      },
+      {
+        "check": "affected_release_range_evaluated",
+        "dimension": "completeness",
+        "table": "affected_release",
+        "value": 0.9749087390908331,
+        "threshold": 0.9,
+        "passed": true
+      },
+      {
+        "check": "seed_packages_have_releases",
+        "dimension": "completeness",
+        "table": "package",
+        "value": 1,
+        "threshold": 1,
+        "passed": true
+      },
+      {
+        "check": "advisory_dates_in_order",
+        "dimension": "consistency",
+        "table": "vulnerability",
+        "value": 1,
+        "threshold": 0.99,
+        "passed": true
+      },
+      {
+        "check": "release_natural_key_unique",
+        "dimension": "uniqueness",
+        "table": "release",
+        "value": 0,
+        "threshold": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_parse_rate",
+        "dimension": "validity",
+        "table": "dependency",
+        "value": 0.9998834770449778,
+        "threshold": 0.95,
+        "passed": true
+      },
+      {
+        "check": "package_names_canonical",
+        "dimension": "validity",
+        "table": "package",
+        "value": 1,
+        "threshold": 1,
+        "passed": true
+      },
+      {
+        "check": "release_version_valid",
+        "dimension": "validity",
+        "table": "release",
+        "value": 0.9972527472527473,
+        "threshold": 0.99,
+        "passed": true
+      }
+    ]
+  },
+  "tables": [
+    {
+      "name": "package",
+      "rows": 1166
+    },
+    {
+      "name": "release",
+      "rows": 20384
+    },
+    {
+      "name": "dependency",
+      "rows": 77238
+    },
+    {
+      "name": "vulnerability",
+      "rows": 2422
+    },
+    {
+      "name": "vulnerability_alias",
+      "rows": 5534
+    },
+    {
+      "name": "affected_package",
+      "rows": 2894
+    },
+    {
+      "name": "affected_release",
+      "rows": 705943
+    },
+    {
+      "name": "resolved_node",
+      "rows": 42340
+    },
+    {
+      "name": "raw_object",
+      "rows": 8657
+    },
+    {
+      "name": "quarantine",
+      "rows": 20
+    },
+    {
+      "name": "data_quality_result",
+      "rows": 8
+    }
+  ],
+  "recent_runs": [
+    {
+      "id": 11,
+      "status": "succeeded",
+      "db_status": "succeeded",
+      "started_at": "2026-11-15T13:31:55Z",
+      "finished_at": "2026-11-15T13:41:02Z",
+      "git_commit": "dc30a79bd9",
+      "notes": "full1: 8700 raw lines, 4 quarantined, 0 fetch failures"
+    },
+    {
+      "id": 10,
+      "status": "running",
+      "db_status": "running",
+      "started_at": "2026-11-15T13:26:05Z",
+      "finished_at": null,
+      "git_commit": "dc30a79bd9",
+      "notes": "full1"
+    },
+    {
+      "id": 9,
+      "status": "succeeded",
+      "db_status": "succeeded",
+      "started_at": "2026-11-15T11:52:17Z",
+      "finished_at": "2026-11-15T11:56:54Z",
+      "git_commit": "e3a1777373",
+      "notes": "full1: 8700 raw lines, 4 quarantined, 0 fetch failures"
+    },
+    {
+      "id": 8,
+      "status": "succeeded",
+      "db_status": "succeeded",
+      "started_at": "2026-11-15T11:42:39Z",
+      "finished_at": "2026-11-15T11:46:17Z",
+      "git_commit": "f21ab5ecb8",
+      "notes": "full1: 8700 raw lines, 4 quarantined, 0 fetch failures"
+    },
+    {
+      "id": 7,
+      "status": "failed",
+      "db_status": "failed",
+      "started_at": "2026-11-15T09:57:07Z",
+      "finished_at": "2026-11-15T10:59:53Z",
+      "git_commit": "f21ab5ecb8",
+      "notes": "LoadError: vulnerability: duplicate natural keys in one batch, e.g. [{'vulnerability_id': 'GHSA-4vwq-x64q-j4cj'}, {'vulnerability_id': 'GHSA-92mr-v722-f48m'},…"
+    },
+    {
+      "id": 6,
+      "status": "succeeded",
+      "db_status": "succeeded",
+      "started_at": "2026-11-15T09:56:32Z",
+      "finished_at": "2026-11-15T09:57:05Z",
+      "git_commit": "f21ab5ecb8",
+      "notes": "test4: 34 raw lines, 0 quarantined, 0 fetch failures"
+    },
+    {
+      "id": 5,
+      "status": "interrupted",
+      "db_status": "running",
+      "started_at": "2026-11-07T17:48:05Z",
+      "finished_at": null,
+      "git_commit": "5f3147499c",
+      "notes": "full1"
+    },
+    {
+      "id": 4,
+      "status": "succeeded",
+      "db_status": "succeeded",
+      "started_at": "2026-11-07T17:46:54Z",
+      "finished_at": "2026-11-07T17:46:55Z",
+      "git_commit": "fa6f4879a3",
+      "notes": "test3: 19 raw lines, 0 quarantined, 0 fetch failures"
+    }
+  ],
+  "excluded_advisories": 1,
+  "sample_note": null
+}

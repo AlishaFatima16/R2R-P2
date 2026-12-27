@@ -1,0 +1,27 @@
+name,role,group,dtype,nullable,description
+package,key,,string,0,Canonical (PEP 503) package name.
+snapshot,key,,string,0,"Quarter start, 00:00 UTC. Features use events strictly before it."
+tier,meta,,string,0,A = most downloaded; B = chosen for many advisories.
+selection_biased,meta,,Int64,0,"1 for every Tier B row, 0 for Tier A."
+package_entry,meta,,string,0,Date of the first dated PyPI upload.
+label_window_end,meta,,string,0,End of the label window (exclusive). Use it to purge training rows.
+label,target,,Int64,0,"1 if at least one new advisory group is published in [snapshot, label_window_end)."
+new_groups_in_window,target,,Int64,0,How many groups the label is based on.
+new_groups_backfilled,target,,Int64,0,How many of those were published 2+ calendar years after their CVE year.
+adv_groups_total,feature,advisory_history,Int64,0,Advisory groups published so far.
+adv_groups_last_182d,feature,advisory_history,Int64,0,Advisory groups published in the last 182 days.
+adv_groups_last_365d,feature,advisory_history,Int64,0,Advisory groups published in the last 365 days.
+adv_groups_last_730d,feature,advisory_history,Int64,0,Advisory groups published in the last 730 days.
+has_prior_advisory,feature,advisory_history,Int64,0,1 if adv_groups_total > 0.
+days_since_last_advisory,feature,advisory_history,Int64,1,Whole days since the latest group. Empty if there has never been one.
+adv_groups_per_year,feature,advisory_history,Float64,0,"adv_groups_total / package age in years, with age floored at one year."
+package_age_days,feature,release_maintenance,Int64,0,Whole days since package_entry.
+releases_total,feature,release_maintenance,Int64,0,Releases uploaded so far.
+releases_last_90d,feature,release_maintenance,Int64,0,Releases in the last 90 days.
+releases_last_365d,feature,release_maintenance,Int64,0,Releases in the last 365 days.
+releases_change_365d,feature,release_maintenance,Int64,1,Releases in the last 365 days minus the 365 days before that. Empty if the package is under 730 days old.
+days_since_last_release,feature,release_maintenance,Int64,0,Whole days since the latest release.
+median_release_gap_days_730d,feature,release_maintenance,Float64,1,Median days between distinct release dates in the last 730 days. Empty with fewer than two dates.
+prerelease_share_365d,feature,release_maintenance,Float64,1,Share of the last 365 days' releases that are pre- or dev-releases. Empty if there were none.
+new_major_versions_730d,feature,release_maintenance,Int64,0,Final releases in the last 730 days that raised the highest major version.
+backport_releases_365d,feature,release_maintenance,Int64,0,Final releases in the last 365 days numbered below the highest version already out (maintenance of an older branch).

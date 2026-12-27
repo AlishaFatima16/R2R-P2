@@ -1,0 +1,8 @@
+# From 2016 on, Tier A has at least 40 packages at every snapshot. See docs/panel_and_feature_spec.md.
+first_snapshot = 2016-01-01
+horizon_months = 6
+backfill_years = 2
+
+# Stop the build instead of quietly producing a thinner panel.
+max_rejected_packages = 0
+max_rejected_record_share = 0.01
