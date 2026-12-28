@@ -1,0 +1,317 @@
+{
+  "source": {
+    "__init__.py": "7b1608354d234323609da63131467933a08cd0aa72be0a507e8244b5ae0e4374",
+    "__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "benchmark_scores.py": "b25f30e45d861980533cafe0934f639a9c0997362978795ab47851978e6bfd38",
+    "bootstrap.py": "50eca7a09b957231d7829b38b6b5c6e0f548fba7ed13ba17ef1fadd1b91326b6",
+    "cli.py": "1a4b8fdc89eee33f32d5c9ea5f2d6b2501013f6a9eed8f3ab06f5201ba7af31e",
+    "contract.py": "2de7b9519ec849c6aeb3b73a76f4f4768ac5564450122c902e826d43d3357e7b",
+    "demo.py": "ee1f04154bea7a23e74ca2d7a93807fa4df3cccab0b524690de5b9f91c4f75d5",
+    "evaluation.py": "c8ef5c540470b0af84b64e5b27ca551f1ffb0f476ff95d86a1566dcd07bbbe76",
+    "handoff.py": "69ef7929f7a87d2ead1bea69d0fbe872132119797f19333673706bf5ab3b3a8f",
+    "metrics.py": "3907312f6d7a6fbf6f1cb0716343dc35eb07e2dab1c2ab0bb0f6b33891eaca4d",
+    "plots.py": "6425b34b4472f73ce54382d47be576385894dfac1f519da4f09ea1c624699fa1",
+    "report.py": "6d9f794e94cbf2d079a177fbcf8771304aa473f48735ac96c2dd8942d9874d5a"
+  },
+  "complete": true,
+  "demo": false,
+  "inputs": {
+    "outputs/models/manifest.json": "b5ec5ef395855bde6cbcebed9cd6e90e2fae42ced8c9f0931b36425e498938da",
+    "outputs/models/predictions.csv": "1c047377a664f7d4fd82684dc136f58eeebe93a5b71607be561ba0cda14d5ac9",
+    "outputs/panel/build_manifest.json": "58eafb1b7508286d04612f123cef2b697ad8209c30f648f5c38079cb0d397f4e",
+    "config/evaluation.toml": "1a52f444f0ecb6b17c761be269fbe1fb73365b11bbb381d3225f0c154aa1ba30",
+    "config/model.toml": "7e8bd3d83188f867da31e497ceaf1ebeeb3080101ea71d098d2c5215ffef3c17"
+  },
+  "plan": {
+    "panel_sha256": "58eafb1b7508286d04612f123cef2b697ad8209c30f648f5c38079cb0d397f4e",
+    "split": "purged_expanding",
+    "train_last": "2023-07-01",
+    "test": [
+      "2024-01-01",
+      "2025-04-01"
+    ],
+    "stress": [
+      "2025-07-01",
+      "2026-04-01"
+    ],
+    "folds": [
+      [
+        "2019-07-01",
+        "2020-01-01",
+        "2020-10-01"
+      ],
+      [
+        "2020-07-01",
+        "2021-01-01",
+        "2021-10-01"
+      ],
+      [
+        "2021-07-01",
+        "2022-01-01",
+        "2022-10-01"
+      ],
+      [
+        "2022-07-01",
+        "2023-01-01",
+        "2023-07-01"
+      ]
+    ],
+    "selection_complete": true,
+    "test_frozen": true,
+    "thresholds_frozen": true,
+    "selected": "lr_all",
+    "models": [
+      {
+        "id": "prior",
+        "model_name": "prior",
+        "feature_group": "history",
+        "features": [],
+        "kind": "probability",
+        "threshold": 0.5,
+        "policy": "predefined"
+      },
+      {
+        "id": "ever",
+        "model_name": "ever",
+        "feature_group": "history",
+        "features": [
+          "has_prior_advisory"
+        ],
+        "kind": "score",
+        "threshold": 1,
+        "policy": "predefined"
+      },
+      {
+        "id": "total",
+        "model_name": "total",
+        "feature_group": "history",
+        "features": [
+          "adv_groups_total"
+        ],
+        "kind": "score",
+        "threshold": 1,
+        "policy": "predefined"
+      },
+      {
+        "id": "persistence",
+        "model_name": "persistence",
+        "feature_group": "history",
+        "features": [
+          "adv_groups_last_182d"
+        ],
+        "kind": "score",
+        "threshold": 1,
+        "policy": "predefined"
+      },
+      {
+        "id": "recent",
+        "model_name": "recent",
+        "feature_group": "history",
+        "features": [
+          "adv_groups_last_365d"
+        ],
+        "kind": "score",
+        "threshold": 1,
+        "policy": "predefined"
+      },
+      {
+        "id": "lr_hist",
+        "model_name": "logistic",
+        "feature_group": "history",
+        "features": [
+          "adv_groups_total",
+          "adv_groups_last_182d",
+          "adv_groups_last_365d",
+          "adv_groups_last_730d",
+          "has_prior_advisory",
+          "days_since_last_advisory",
+          "adv_groups_per_year"
+        ],
+        "threshold": 0.1855595292446881,
+        "kind": "probability",
+        "policy": "validation",
+        "frozen_candidate": "logistic_C0.1"
+      },
+      {
+        "id": "lr_rel",
+        "model_name": "logistic",
+        "feature_group": "release",
+        "features": [
+          "package_age_days",
+          "releases_total",
+          "releases_last_90d",
+          "releases_last_365d",
+          "releases_change_365d",
+          "days_since_last_release",
+          "median_release_gap_days_730d",
+          "prerelease_share_365d",
+          "new_major_versions_730d",
+          "backport_releases_365d"
+        ],
+        "threshold": 0.09335068752731907,
+        "kind": "probability",
+        "policy": "validation",
+        "frozen_candidate": "logistic_C0.1"
+      },
+      {
+        "id": "lr_all",
+        "model_name": "logistic",
+        "feature_group": "combined",
+        "features": [
+          "adv_groups_total",
+          "adv_groups_last_182d",
+          "adv_groups_last_365d",
+          "adv_groups_last_730d",
+          "has_prior_advisory",
+          "days_since_last_advisory",
+          "adv_groups_per_year",
+          "package_age_days",
+          "releases_total",
+          "releases_last_90d",
+          "releases_last_365d",
+          "releases_change_365d",
+          "days_since_last_release",
+          "median_release_gap_days_730d",
+          "prerelease_share_365d",
+          "new_major_versions_730d",
+          "backport_releases_365d"
+        ],
+        "threshold": 0.07961234494283825,
+        "kind": "probability",
+        "policy": "validation",
+        "frozen_candidate": "logistic_C0.1"
+      },
+      {
+        "id": "hgb_hist",
+        "model_name": "hist",
+        "feature_group": "history",
+        "features": [
+          "adv_groups_total",
+          "adv_groups_last_182d",
+          "adv_groups_last_365d",
+          "adv_groups_last_730d",
+          "has_prior_advisory",
+          "days_since_last_advisory",
+          "adv_groups_per_year"
+        ],
+        "threshold": 0.039820707057914156,
+        "kind": "probability",
+        "policy": "validation",
+        "frozen_candidate": "hist_leaves7_lr0.05"
+      },
+      {
+        "id": "hgb_rel",
+        "model_name": "hist",
+        "feature_group": "release",
+        "features": [
+          "package_age_days",
+          "releases_total",
+          "releases_last_90d",
+          "releases_last_365d",
+          "releases_change_365d",
+          "days_since_last_release",
+          "median_release_gap_days_730d",
+          "prerelease_share_365d",
+          "new_major_versions_730d",
+          "backport_releases_365d"
+        ],
+        "threshold": 0.09662955562907945,
+        "kind": "probability",
+        "policy": "validation",
+        "frozen_candidate": "hist_leaves7_lr0.05"
+      },
+      {
+        "id": "hgb_all",
+        "model_name": "hist",
+        "feature_group": "combined",
+        "features": [
+          "adv_groups_total",
+          "adv_groups_last_182d",
+          "adv_groups_last_365d",
+          "adv_groups_last_730d",
+          "has_prior_advisory",
+          "days_since_last_advisory",
+          "adv_groups_per_year",
+          "package_age_days",
+          "releases_total",
+          "releases_last_90d",
+          "releases_last_365d",
+          "releases_change_365d",
+          "days_since_last_release",
+          "median_release_gap_days_730d",
+          "prerelease_share_365d",
+          "new_major_versions_730d",
+          "backport_releases_365d"
+        ],
+        "threshold": 0.10258883573882169,
+        "kind": "probability",
+        "policy": "validation",
+        "frozen_candidate": "hist_leaves7_lr0.05"
+      }
+    ],
+    "benchmark": {
+      "benchmark_commit": "eb9c4c9e14713114a215715e4f966c429bf249be",
+      "evaluation_base": "98b5c18d7ce8887b096dcfb9994d5d66da293101",
+      "common_base": "5c49aeee3e5bad89c30931d9d4db1eae91924954",
+      "purpose": "Follow-up on the previously reported window. No new selection.",
+      "source_files": {
+        "outputs/validation/selection.json": "4d9ceb181ec1697df440cb7e7b10b03ca87a72d0b99787762e3b92e66ae8c389",
+        "outputs/validation/splits.csv": "54b3153c7ff63a8261ac23a4b9e5bc89643ae983c36e125ec4f0b0d8dc35d17a",
+        "outputs/validation/validation_predictions.csv": "73bfc5a4a235b665d919a6796c97c454a7deb5c93a7d0ae015b6472e4d1caa3e",
+        "outputs/validation/ranking.csv": "41cbfaa614459f8ff7d5d673e7a3ddb528bb6604ac029512faaa96cf685af756",
+        "src/advisory_model/benchmark.py": "13e75ddaa420442d043184df418d8504268ae32e048221f6ef5f99b54707f99c"
+      },
+      "versions": {
+        "python": "3.13.5",
+        "sklearn": "1.6.1",
+        "pandas": "2.2.3",
+        "numpy": "2.2.6",
+        "scipy": "1.15.3",
+        "joblib": "1.5.1"
+      },
+      "combined_validation_max_abs_difference": {
+        "lr_all": 8.326672684688674e-16,
+        "hgb_all": 1.1102230246251565e-16
+      },
+      "family_models": {
+        "logistic": "logistic_C0.1",
+        "hist": "hist_leaves7_lr0.05"
+      },
+      "seed": 42,
+      "training_rows": 1893,
+      "validation_rows": 1061,
+      "selection": "logistic_C0.1",
+      "baseline_leader": "total",
+      "decision_rule": "Maximise pooled out-of-fold F1 for each fitted variant"
+    }
+  },
+  "config": {
+    "seed": 2026,
+    "repetitions": 2000,
+    "demo_repetitions": 30
+  },
+  "versions": {
+    "python": "3.12.16",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.10.0",
+    "advisory-panel": "0.1.0",
+    "joblib": "1.6.0",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.8.0"
+  },
+  "seed": 2026,
+  "repetitions": 2000,
+  "tables": {
+    "metrics": "a49a4179e9d04938b20fab3d21af217a3dd84c6c6f0b50418545a4ba726e9a2e",
+    "quarterly": "ac557202c2d9babcc872978c9a01b53e386ecae3139180711ba9e4bab7d28622",
+    "stress": "02ff11fb235070a27b319b883680022ccad24dbd5770479ba760930f88fae949",
+    "curves": "11401acb4f4274178dc1d622395dbc7e8059bbdf832692c4172b30aea87ee465",
+    "calibration": "fc2f6ddb46e34626688caf3ab53f0831dd3b1915d3e8b79c736ced039caae5ae",
+    "intervals": "bfb4124c05cb3d6bd350811cdad8026caeb88f0b44452de42d74e5e19c81e347",
+    "ablation": "35c0015958d15e4fb30e6cb25cf7f2b6551c2b88bc1d4302a77ead2877927cd8",
+    "later": "8f9d7fa6087bbafbadd6d1bc2484a14ec2dde2153dd5ee899304d2401ad7f346"
+  },
+  "created": "2026-12-28T04:53:10.752446+00:00"
+}
