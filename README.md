@@ -24,8 +24,9 @@ and [outputs/evaluation/results.md](outputs/evaluation/results.md) holds the gen
 On held-out snapshots 2024-Q1 to 2025-Q2 (Tier A, base rate 12.5%), the selected model reaches
 PR-AUC 0.435 [95% CI 0.277, 0.577], ROC-AUC 0.842 and precision@10 of 0.50: about half of each
 quarter's top 10 packages receive a new advisory. The cross-validated search chose an L1
-logistic regression that keeps only `adv_groups_total`, so the model **equals the "count past
-advisories" baseline**: release activity adds no measurable signal beyond advisory history.
+logistic regression that uses only advisory history (mainly `adv_groups_total`, plus a small
+weight on whether there has been any advisory), so it **ranks like the "count past advisories"
+baseline**: release activity adds no measurable signal beyond advisory history.
 
 ## Validation-only comparison
 
@@ -36,11 +37,22 @@ This writes to `outputs/validation/` and leaves the held-out evaluation untouche
 
 ## Dashboard
 
-Open `app/dashboard.html` in any browser. It works offline and needs no server. It shows every
-package's advisory history ranked by the latest forecast, the track record of earlier picks and
-the model comparison. After the results change, rebuild it (it never trains or rescores):
+Open `app/dashboard.html` in any browser. It works offline and needs no server.
+
+| Screen | What it does |
+|---|---|
+| Overview | How a decision is made, what to review first, advisories per year |
+| Predict | Runs the fitted pipeline on a package's features, or on edited values |
+| Pipeline | Follows one value through every scikit-learn step |
+| Performance | Precision, recall, F1, confusion matrix, comparison and the train/test split |
+| Packages | Search, filter and export the ranking |
+
+The page applies the parameters in `app/model.json`. Tests check that this reproduces the saved
+forecast scores and the reported confusion matrix. After retraining, refresh both files:
 
 ```powershell
+python -m advisory_model run
+python app/export_model.py
 python app/build_dashboard.py
 ```
 
