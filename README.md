@@ -11,8 +11,8 @@ packages for security review. Its data comes from the
 |---|---|---|
 | Research design, data audit and leakage specification | Alisha | To be added |
 | **Data pipeline and panel construction** | [MuhammadSubhan404x](https://github.com/MuhammadSubhan404x) (Member B) | Complete |
-| Modelling, baselines and model selection (`advisory_model`) | Alisha (shared pipeline) and Member C (validation benchmark) | Complete |
-| Evaluation, interpretation and project reporting | Alisha (implementation); Member D to confirm | Complete |
+| Modelling, baselines and model selection (`advisory_model`) | Alisha (shared pipeline) and Iza Fatima, Member C (validation benchmark) | Complete |
+| Evaluation, interpretation and project reporting | Alisha (shared evaluation) and Muhammad Talha Tahir, Member D (follow-up and reporting) | Complete |
 
 **Start here:** [docs/panel_and_feature_spec.md](docs/panel_and_feature_spec.md) defines every
 column, the label, the leakage controls, how to use the panel, and its limits.
@@ -33,6 +33,16 @@ Run `python -m advisory_model.benchmark` after installation to compare a fixed
 grid against five historical rules on the shared training folds. See the
 [Member C benchmark](docs/model_selection.md) for results and tests.
 This writes to `outputs/validation/` and leaves the held-out evaluation untouched.
+
+## Dashboard
+
+Open `app/dashboard.html` in any browser. It works offline and needs no server. It shows every
+package's advisory history ranked by the latest forecast, the track record of earlier picks and
+the model comparison. After the results change, rebuild it (it never trains or rescores):
+
+```powershell
+python app/build_dashboard.py
+```
 
 ## Working together
 
