@@ -1,0 +1,206 @@
+{
+ "features": [
+  {
+   "name": "adv_groups_total",
+   "group": "advisory_history",
+   "help": "Advisory groups published so far.",
+   "nullable": false,
+   "median": 0.0
+  },
+  {
+   "name": "adv_groups_last_182d",
+   "group": "advisory_history",
+   "help": "Advisory groups published in the last 182 days.",
+   "nullable": false,
+   "median": 0.0
+  },
+  {
+   "name": "adv_groups_last_365d",
+   "group": "advisory_history",
+   "help": "Advisory groups published in the last 365 days.",
+   "nullable": false,
+   "median": 0.0
+  },
+  {
+   "name": "adv_groups_last_730d",
+   "group": "advisory_history",
+   "help": "Advisory groups published in the last 730 days.",
+   "nullable": false,
+   "median": 0.0
+  },
+  {
+   "name": "has_prior_advisory",
+   "group": "advisory_history",
+   "help": "1 if adv_groups_total > 0.",
+   "nullable": false,
+   "median": 0.0
+  },
+  {
+   "name": "days_since_last_advisory",
+   "group": "advisory_history",
+   "help": "Whole days since the latest group. Empty if there has never been one.",
+   "nullable": true,
+   "median": 525.5
+  },
+  {
+   "name": "adv_groups_per_year",
+   "group": "advisory_history",
+   "help": "adv_groups_total / package age in years, with age floored at one year.",
+   "nullable": false,
+   "median": 0.0
+  },
+  {
+   "name": "package_age_days",
+   "group": "release_maintenance",
+   "help": "Whole days since package_entry.",
+   "nullable": false,
+   "median": 2203.0
+  },
+  {
+   "name": "releases_total",
+   "group": "release_maintenance",
+   "help": "Releases uploaded so far.",
+   "nullable": false,
+   "median": 35.0
+  },
+  {
+   "name": "releases_last_90d",
+   "group": "release_maintenance",
+   "help": "Releases in the last 90 days.",
+   "nullable": false,
+   "median": 1.0
+  },
+  {
+   "name": "releases_last_365d",
+   "group": "release_maintenance",
+   "help": "Releases in the last 365 days.",
+   "nullable": false,
+   "median": 6.0
+  },
+  {
+   "name": "releases_change_365d",
+   "group": "release_maintenance",
+   "help": "Releases in the last 365 days minus the 365 days before that. Empty if the package is under 730 days old.",
+   "nullable": true,
+   "median": 0.0
+  },
+  {
+   "name": "days_since_last_release",
+   "group": "release_maintenance",
+   "help": "Whole days since the latest release.",
+   "nullable": false,
+   "median": 51.0
+  },
+  {
+   "name": "median_release_gap_days_730d",
+   "group": "release_maintenance",
+   "help": "Median days between distinct release dates in the last 730 days. Empty with fewer than two dates.",
+   "nullable": true,
+   "median": 25.5
+  },
+  {
+   "name": "prerelease_share_365d",
+   "group": "release_maintenance",
+   "help": "Share of the last 365 days' releases that are pre- or dev-releases. Empty if there were none.",
+   "nullable": true,
+   "median": 0.0
+  },
+  {
+   "name": "new_major_versions_730d",
+   "group": "release_maintenance",
+   "help": "Final releases in the last 730 days that raised the highest major version.",
+   "nullable": false,
+   "median": 0.0
+  },
+  {
+   "name": "backport_releases_365d",
+   "group": "release_maintenance",
+   "help": "Final releases in the last 365 days numbered below the highest version already out (maintenance of an older branch).",
+   "nullable": false,
+   "median": 0.0
+  }
+ ],
+ "indicators": [
+  5,
+  11,
+  13,
+  14
+ ],
+ "mean": [
+  0.30450907685676404,
+  0.054947469394285214,
+  0.09572918737990462,
+  0.16136562014529598,
+  0.17429374429293923,
+  6.205539297456493,
+  0.06906710032648351,
+  7.443229383542573,
+  3.6093062946348815,
+  0.9434785614506993,
+  1.959664888843468,
+  -0.020268859693826746,
+  3.780617807426558,
+  3.3127184271054344,
+  0.0626479894649299,
+  0.3921922688070225,
+  0.055023417471838434,
+  0.5188534362670061,
+  0.1069196918771812,
+  0.0468689060283534,
+  0.050530539311818515
+ ],
+ "scale": [
+  0.6255295570809565,
+  0.24432447456684375,
+  0.33127784109959296,
+  0.43836147542743154,
+  0.3007206480211068,
+  0.6944031183566277,
+  0.18393199370583824,
+  0.9811209738823765,
+  1.0939852770743705,
+  0.9512093137924944,
+  1.124878436793843,
+  1.53792924082554,
+  1.5901621309196725,
+  1.1468486744676651,
+  0.15210556607446235,
+  0.5702558833256697,
+  0.24640701328711329,
+  0.30072064802110676,
+  0.2503582682075727,
+  0.1740412471720068,
+  0.1801992382143089
+ ],
+ "coef": [
+  0.5431471114312675,
+  0.0,
+  0.0,
+  0.0,
+  0.04359479905276729,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  -0.043594799052767315,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "intercept": -0.3398918921389811,
+ "threshold": 0.6307545099289995,
+ "cvAp": 0.37935749856733636,
+ "params": {
+  "model": "LogisticRegression",
+  "model__alpha": 153.52246941973468,
+  "model__l1_ratio": 1.0
+ }
+}
