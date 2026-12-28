@@ -1,3 +1,10 @@
+# R2R Project 2: Forecasting Future Security Advisories
+
+Which popular PyPI packages are more likely to receive a new security advisory in the next six
+months? This project uses each package's advisory history and release activity to prioritise
+packages for security review. Its data comes from the
+[R2R project](https://github.com/AlishaFatima16/R2R).
+
 **Live dashboard:** https://alishafatima16.github.io/R2R-P2/
 
 | | |
@@ -7,9 +14,7 @@
 | Test result | PR-AUC 0.435 (guessing 0.125), 5 of the top 10 packages correct |
 | Not covered | It does not say which release is vulnerable, and the score is not a probability |
 
-## Quick start
-
-PowerShell, Python 3.11 or newer:
+Quick start (PowerShell, Python 3.11 or newer):
 
 ```powershell
 python -m venv .venv
@@ -24,7 +29,7 @@ python -m pytest
 
 | Component | Owner | Status |
 |---|---|---|
-| Research design, data audit and leakage specification | Alisha | To be added |
+| Research design, data audit and leakage specification | Alisha | Complete ([specification](docs/panel_and_feature_spec.md)) |
 | **Data pipeline and panel construction** | [MuhammadSubhan404x](https://github.com/MuhammadSubhan404x) (Member B) | Complete |
 | Modelling, baselines and model selection (`advisory_model`) | Alisha (shared pipeline) and Iza Fatima, Member C (validation benchmark) | Complete |
 | Evaluation, interpretation and project reporting | Alisha (shared evaluation) and Muhammad Talha Tahir, Member D (follow-up and reporting) | Complete |
@@ -52,7 +57,9 @@ This writes to `outputs/validation/` and leaves the held-out evaluation untouche
 
 ## Dashboard
 
-Open `app/dashboard.html` in any browser. It works offline and needs no server.
+**Live:** https://alishafatima16.github.io/R2R-P2/
+
+Or open `app/dashboard.html` in any browser. It works offline and needs no server.
 
 | Screen | What it does |
 |---|---|
@@ -112,6 +119,15 @@ manifest), runs the cross-validated search on the training snapshots only, evalu
 model once on the test snapshots, and writes `outputs/evaluation/` (`results.md`,
 `metrics.json`, `cv_results.csv`, `forecast_latest.csv`, `figures/`) and
 `outputs/models/model.joblib` (not committed). Runs are deterministic.
+
+Then reload the saved Pipeline and score one row, optionally with changed values:
+
+```powershell
+python -m advisory_model.predict pillow
+python -m advisory_model.predict requests --set adv_groups_total=12
+```
+
+`requirements.txt` holds the exact library versions of the last run, to reproduce it.
 
 | Path | Purpose |
 |---|---|
