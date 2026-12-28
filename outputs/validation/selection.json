@@ -1,0 +1,37 @@
+{
+  "best_overall": "total",
+  "selected": "logistic_C0.1",
+  "family_models": {
+    "logistic": "logistic_C0.1",
+    "hist": "hist_leaves7_lr0.05"
+  },
+  "selected_file": "logistic.joblib",
+  "test_start": "2024-01-01",
+  "test_stop_exclusive": "2025-07-01",
+  "features": [
+    "adv_groups_total",
+    "adv_groups_last_182d",
+    "adv_groups_last_365d",
+    "adv_groups_last_730d",
+    "has_prior_advisory",
+    "days_since_last_advisory",
+    "adv_groups_per_year",
+    "package_age_days",
+    "releases_total",
+    "releases_last_90d",
+    "releases_last_365d",
+    "releases_change_365d",
+    "days_since_last_release",
+    "median_release_gap_days_730d",
+    "prerelease_share_365d",
+    "new_major_versions_730d",
+    "backport_releases_365d"
+  ],
+  "train_rows": 1893,
+  "prior": 0.06550449022715267,
+  "seed": 42,
+  "python": "3.13.14",
+  "pandas": "2.2.3",
+  "sklearn": "1.6.1",
+  "joblib": "1.5.1"
+}
