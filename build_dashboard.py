@@ -6,6 +6,7 @@ Read-only: it never trains or scores. The page is self-contained and works offli
 import json
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,6 +28,16 @@ NAMES = {
 }
 
 
+def score(model: dict, frame: pd.DataFrame) -> np.ndarray:
+    """Apply the exported pipeline: impute, add indicators, signed log, scale, logistic."""
+    names = [f["name"] for f in model["features"]]
+    raw = frame[names].astype(float).to_numpy()
+    filled = np.where(np.isnan(raw), [f["median"] for f in model["features"]], raw)
+    columns = np.hstack([filled, np.isnan(raw)[:, model["indicators"]]])
+    z = (np.sign(columns) * np.log1p(np.abs(columns)) - model["mean"]) / model["scale"]
+    return 1 / (1 + np.exp(-(z @ model["coef"] + model["intercept"])))
+
+
 def collect(out: Path = OUT) -> dict:
     labelled = pd.read_csv(out / "panel" / "panel_tier_a.csv")
     latest = pd.read_csv(out / "panel" / "unlabelled_tier_a.csv")
@@ -36,6 +47,10 @@ def collect(out: Path = OUT) -> dict:
     forecast = forecast[forecast.snapshot == now].set_index("package")
     snapshots = sorted(panel.snapshot.unique())
 
+    model = json.loads((APP / "model.json").read_text("utf-8"))
+    feature_names = [f["name"] for f in model["features"]]
+    splits = json.loads((out / "evaluation" / "metrics.json").read_text("utf-8"))["splits"]
+    held = labelled[labelled.snapshot.between(*splits["test_snapshots"])]
     packages = []
     for name, rows in panel.groupby("package"):
         if name not in forecast.index:
@@ -54,6 +69,8 @@ def collect(out: Path = OUT) -> dict:
                 "releases": int(last.releases_last_365d),
                 "age": int(last.package_age_days // 365),
                 "new": [int(new[s]) if s in new.index else None for s in snapshots],
+                "x": [None if pd.isna(last[f]) else round(float(last[f]), 6)
+                      for f in feature_names],
             }
         )
     packages.sort(key=lambda p: p["rank"])
@@ -74,6 +91,18 @@ def collect(out: Path = OUT) -> dict:
         "until": str((pd.Timestamp(now) + pd.DateOffset(months=6)).date()),
         "snapshots": snapshots,
         "packages": packages,
+        "model": model,
+        "heldOut": [
+            [round(float(p), 6), int(y), name, snap]
+            for p, y, name, snap in zip(
+                score(model, held), held.label, held.package, held.snapshot, strict=True
+            )
+        ],
+        "outcomes": [
+            [snap, int(rows.label.sum()), len(rows)]
+            for snap, rows in labelled.groupby("snapshot")
+        ],
+        "splits": splits,
         "test": {
             "p10": test["precision_at_10"],
             "base": test["base_rate"],
