@@ -1,9 +1,24 @@
-# R2R Project 2: Forecasting Future Security Advisories
+**Live dashboard:** https://alishafatima16.github.io/R2R-P2/
 
-Which popular PyPI packages are more likely to receive a new security advisory in the next six
-months? This project uses each package's advisory history and release activity to prioritise
-packages for security review. Its data comes from the
-[R2R project](https://github.com/AlishaFatima16/R2R).
+| | |
+|---|---|
+| Question | Will this package get a new advisory in the next 6 months? |
+| Model | scikit-learn `Pipeline` with logistic regression, chosen by time-aware cross-validation |
+| Test result | PR-AUC 0.435 (guessing 0.125), 5 of the top 10 packages correct |
+| Not covered | It does not say which release is vulnerable, and the score is not a probability |
+
+## Quick start
+
+PowerShell, Python 3.11 or newer:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -e ".[dev]"
+python -m advisory_model run
+python -m advisory_model.predict pillow
+python -m pytest
+```
 
 ## Team and ownership
 
