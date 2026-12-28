@@ -108,50 +108,109 @@ export and need updating after a change.
 
 ## Member D · Evaluation and reporting — Muhammad Talha Tahir
 
-Run from the repository root with the virtual environment above active. The committed panel is
-sufficient for the demo. Final requires frozen Member C inputs.
+**Does release activity help?** In Tier A, the validation-selected logistic regression found 30 positive package-quarters in 60 review slots. That matched the lifetime advisory count rule. Adding release features lowered average precision (AP) from 0.4731 to 0.4304 for logistic regression and from 0.4480 to 0.4057 for boosting. Both paired 95% intervals include zero, so these data do not establish a gain from adding release activity.
+
+This follow-up uses [Member C's fixed benchmark](https://github.com/MuhammadSubhan404x/R2R-P2/tree/eb9c4c9e14713114a215715e4f966c429bf249be) on the same quarters as the [original analysis](outputs/evaluation/results.md). The earlier headline refers to the team's separate search. This comparison keeps the benchmark's unweighted estimators and validation choices fixed, including the nominated logistic model even though a history-only variant scored higher on the test period.
+
+**Model card.** Each score prioritises a package for review over the next six months. Both families use 1,893 Tier A training rows through July 2023. The four purged folds yield 1,061 out-of-fold scores per variant. Member D refit the same logistic regression (`C=0.1`) and histogram boosting (7 leaves, learning rate 0.05) on history alone (`hist`), release activity alone (`rel`) and both (`all`). The combined fits reproduced Member C's out-of-fold scores within 1e-8. Each fitted variant uses its own validation F1 cutoff. The five rules use the training prior, any prior disclosure, cumulative count, 182-day persistence and 365-day count.
+
+AP lift divides AP by prevalence. P@10 and R@10 average the six quarterly rankings, with ties ordered by package. Cutoffs in the tables are rounded for display. Intervals use 2,000 paired whole-package draws per tier, conditional on fitted scores. The small retrospective cohort, overlapping windows and incomplete disclosure records limit generalisation. A low score does not certify security. Tier B was chosen for high advisory volume. Sparse calibration bins are noisy, and the later stress period has a different base rate.
+
+<!-- member-d:start -->
+### Advisory disclosures from 2024-01-01 through 2025-04-01
+
+The validation-selected model is **lr_all**. AP intervals use the 95% package bootstrap. NA indicates an undefined or unavailable value.
+
+The team has previously reported this period. Treat this as follow-up analysis.
+
+#### Tier A · primary
+
+80 packages, 471 rows, 6 quarters, 59 positives (12.53%).
+
+| Experiment | AP [95% CI] | Lift | ROC AUC | P@10 | R@10 | Brier | F1 |
+|---|---|---|---|---|---|---|---|
+| prior (≥ 0.5) | 0.1253 [0.0737, 0.1813] | 1.0000 | 0.5000 | 0.1167 | 0.1146 | 0.1131 | 0.0000 |
+| ever (≥ 1) | 0.2908 [0.1791, 0.4058] | 2.3215 | 0.7987 | 0.3833 | 0.3976 | NA | 0.4636 |
+| total (≥ 1) | 0.4354 [0.2687, 0.5796] | 3.4759 | 0.8418 | 0.5000 | 0.5172 | NA | 0.4636 |
+| persistence (≥ 1) | 0.2518 [0.1240, 0.4088] | 2.0102 | 0.6658 | 0.4000 | 0.4199 | NA | 0.4211 |
+| recent (≥ 1) | 0.4086 [0.2102, 0.5866] | 3.2622 | 0.7428 | 0.4667 | 0.4732 | NA | 0.4789 |
+| lr_hist (≥ 0.1856) | 0.4731 [0.2984, 0.6381] | 3.7770 | 0.8357 | 0.5000 | 0.5188 | 0.0880 | 0.5091 |
+| lr_rel (≥ 0.09335) | 0.2032 [0.1127, 0.3303] | 1.6225 | 0.6357 | 0.1833 | 0.1967 | 0.1088 | 0.3120 |
+| lr_all (≥ 0.07961) | 0.4304 [0.2634, 0.6224] | 3.4362 | 0.7901 | 0.5000 | 0.5134 | 0.0921 | 0.4360 |
+| hgb_hist (≥ 0.03982) | 0.4480 [0.2610, 0.6175] | 3.5762 | 0.8108 | 0.4167 | 0.4309 | 0.0885 | 0.4601 |
+| hgb_rel (≥ 0.09663) | 0.1774 [0.0928, 0.3208] | 1.4161 | 0.5859 | 0.2333 | 0.2247 | 0.1118 | 0.2489 |
+| hgb_all (≥ 0.1026) | 0.4057 [0.1746, 0.6030] | 3.2391 | 0.7486 | 0.3000 | 0.2970 | 0.0951 | 0.3933 |
+
+The top ten captured 51.3% of positive packages on average over 6 eligible quarters. At the validation cutoff, the model flagged 46 positives and 106 negatives, missing 13 positives. Excluding 0 backfill-only positives gives AP 0.4304.
+
+Later period 2025-07-01 to 2026-04-01 has prevalence 0.1719 and AP 0.6672.
+
+Mean forecast probability was 9.9% against 12.5% observed. Brier loss was 0.0921.
+
+lr_all minus lr_hist, ΔAP -0.0427 [-0.0850, 0.0175]. Added predictive value is uncertain.
+
+hgb_all minus hgb_hist, ΔAP -0.0422 [-0.1591, 0.0361]. Added predictive value is uncertain.
+
+[curves](outputs/evaluation/member_d/figures/A_curves.png) · [comparison](outputs/evaluation/member_d/figures/A_comparison.png) · [quarters](outputs/evaluation/member_d/figures/A_quarters.png) · [decisions](outputs/evaluation/member_d/figures/A_decisions.png) · [stress](outputs/evaluation/member_d/figures/A_stress.png) · [calibration](outputs/evaluation/member_d/figures/A_calibration.png)
+
+#### Tier B · selected for high advisory counts
+
+39 packages, 220 rows, 6 quarters, 89 positives (40.45%).
+
+| Experiment | AP [95% CI] | Lift | ROC AUC | P@10 | R@10 | Brier | F1 |
+|---|---|---|---|---|---|---|---|
+| prior (≥ 0.5) | 0.4045 [0.2946, 0.5158] | 1.0000 | 0.5000 | 0.2833 | 0.1946 | 0.3558 | 0.0000 |
+| ever (≥ 1) | 0.4183 [0.3039, 0.5418] | 1.0341 | 0.5276 | 0.3167 | 0.2127 | NA | 0.5745 |
+| total (≥ 1) | 0.5306 [0.3284, 0.6912] | 1.3115 | 0.5411 | 0.5000 | 0.3245 | NA | 0.5745 |
+| persistence (≥ 1) | 0.4914 [0.3416, 0.6314] | 1.2147 | 0.6318 | 0.5167 | 0.3513 | NA | 0.5683 |
+| recent (≥ 1) | 0.6306 [0.4356, 0.7738] | 1.5587 | 0.6862 | 0.6500 | 0.4540 | NA | 0.5804 |
+| lr_hist (≥ 0.1856) | 0.6127 [0.4170, 0.7599] | 1.5146 | 0.6229 | 0.5833 | 0.4056 | 0.2497 | 0.5888 |
+| lr_rel (≥ 0.09335) | 0.3421 [0.2410, 0.4847] | 0.8456 | 0.3905 | 0.3167 | 0.2127 | 0.3565 | 0.2599 |
+| lr_all (≥ 0.07961) | 0.5829 [0.3984, 0.7348] | 1.4408 | 0.6133 | 0.6167 | 0.4096 | 0.2648 | 0.5522 |
+| hgb_hist (≥ 0.03982) | 0.5582 [0.3637, 0.7313] | 1.3798 | 0.6085 | 0.5500 | 0.3833 | 0.2624 | 0.5643 |
+| hgb_rel (≥ 0.09663) | 0.3392 [0.2478, 0.4749] | 0.8384 | 0.3955 | 0.2833 | 0.1928 | 0.3668 | 0.2785 |
+| hgb_all (≥ 0.1026) | 0.4470 [0.2817, 0.6246] | 1.1049 | 0.4922 | 0.4667 | 0.3375 | 0.3137 | 0.4167 |
+
+The top ten captured 41.0% of positive packages on average over 6 eligible quarters. At the validation cutoff, the model flagged 74 positives and 105 negatives, missing 15 positives. Excluding 0 backfill-only positives gives AP 0.5829.
+
+Later period 2025-07-01 to 2026-04-01 has prevalence 0.6154 and AP 0.6521.
+
+Mean forecast probability was 26.7% against 40.5% observed. Brier loss was 0.2648.
+
+lr_all minus lr_hist, ΔAP -0.0298 [-0.0751, 0.0280]. Added predictive value is uncertain.
+
+hgb_all minus hgb_hist, ΔAP -0.1112 [-0.2059, -0.0097]. The interval supports an AP decrease on this cohort.
+
+[curves](outputs/evaluation/member_d/figures/B_curves.png) · [comparison](outputs/evaluation/member_d/figures/B_comparison.png) · [quarters](outputs/evaluation/member_d/figures/B_quarters.png) · [decisions](outputs/evaluation/member_d/figures/B_decisions.png) · [stress](outputs/evaluation/member_d/figures/B_stress.png) · [calibration](outputs/evaluation/member_d/figures/B_calibration.png)
+
+For the selected model, Tier B minus Tier A gives a prevalence difference of 0.2793 and an AP difference of 0.1524. Tier B is selection-biased. These descriptive differences cannot establish generalisation to PyPI.
+
+[Intervals and valid draws](outputs/evaluation/member_d/tables/intervals.csv) · [Threshold counts](outputs/evaluation/member_d/tables/metrics.csv) · [Frozen inputs](outputs/evaluation/member_d/manifest.json)
+<!-- member-d:end -->
+
+<details>
+<summary>Verification, reproducibility and score format</summary>
+
+With Python 3.12, install from the repository root. The saved results work on the Member D branch alone. The check verifies the archived tables and README without reading any outcomes. The report command rebuilds the figures and marked section from those tables.
 
 ```powershell
 python -m pip install -e ".[dev]"
-python -m advisory_evaluation --demo    # synthetic only, outputs/evaluation_demo/
-python -m pytest
-python -m advisory_evaluation --check   # readiness only, exits 1 for missing or invalid inputs
-python -m advisory_evaluation --final   # once, after team approval of the freeze
-python -m advisory_evaluation --report  # rebuild figures and results from saved tables
+python -m advisory_evaluation --check
+python -m advisory_evaluation --report
+python -m pytest -q
 ```
 
-### Member C handoff
+[Quarterly rankings](outputs/evaluation/member_d/tables/quarterly.csv) · [Ablations](outputs/evaluation/member_d/tables/ablation.csv) · [Calibration](outputs/evaluation/member_d/tables/calibration.csv) · [Later stress period](outputs/evaluation/member_d/tables/later.csv) · [Subset analysis](outputs/evaluation/member_d/tables/stress.csv)
 
-The merged pipeline has already published results for this test period. This second analysis uses
-the frozen benchmark choice and does not create a new independent test. Existing results stay in
-place. Member D writes under `outputs/evaluation/member_d/`.
+The [manifest](outputs/evaluation/member_d/manifest.json) records the exact inputs, source revisions, thresholds and software for each stage. Only the optional score reconstruction needs Member C's benchmark source and original validation files. In an isolated working copy without archived results, use a separate Python 3.13 environment with `PYTHONPATH=src`, scikit-learn 1.6.1, pandas 2.2.3, numpy 2.2.6, scipy 1.15.3, joblib 1.5.1, packaging and threadpoolctl. Run `python -m advisory_evaluation.benchmark_scores`. This reproduces the original benchmark versions and checks the two combined models against the committed out-of-fold predictions. The evaluation stage uses the repository dependencies, including scikit-learn 1.10.0, in a separate environment. No fitted model files are required to view or verify the archive.
 
-**Local benchmark.** Use the reviewed Member C branch with the evaluation files installed.
-Member C's `python -m advisory_model.benchmark` produces `outputs/validation/selection.json`,
-`splits.csv`, `validation_predictions.csv`, `logistic.joblib` and `hist.joblib`. Generate them
-locally in the active environment. Joblib can execute code. Only use trusted local fits.
-The adapter verifies the fold audit and selection metadata, uses the team's validation F1 rule
-and scores both family winners plus training prior, cumulative count and persistence at final.
-The prior decision cutoff is 0.5 and both ranking baselines use 1. The fitted files are absent
-from Git. Check mode validates metadata and file availability. Final verifies fitted classes
-and feature order. Use the score handoff below for portable exchange or matched ablations.
-
-**Portable scores (takes precedence).**
-
-Place two UTF-8 files in `outputs/models/`. **predictions.csv** has this header:
+For a new, approved evaluation, place `predictions.csv` and `manifest.json` in `outputs/models/`. Supply one score for each (tier, snapshot, package, experiment) in the test and declared stress periods, without targets. CSV header follows.
 
 ```csv
 tier,snapshot,package,experiment_id,split,score
 ```
 
-Supply exactly one row per labelled panel key per experiment for both A and B in the inclusive
-test period and any declared stress period. Use quarter starts (YYYY-MM-DD), canonical names, split `test` or `stress` and finite numeric
-scores (higher means greater risk). Omit targets. Optional binary `label` is checked against
-`load_panel` only during final execution. Use a proper CSV writer. No training or validation rows.
-
-**manifest.json** follows this example. Replace the dates, model details and hash with the approved
-values. Use the SHA-256 of the raw `outputs/panel/build_manifest.json` bytes (PowerShell
-`(Get-FileHash outputs/panel/build_manifest.json).Hash.ToLower()`). Dates reflect config/model.toml. Omit stress and its rows only when unavailable.
+Minimal manifest example below. Replace the illustrative model entries, thresholds and panel hash. Test and stress bounds are inclusive. Each validation fold records the last training snapshot, first validation snapshot and last validation snapshot.
 
 ```json
 {
@@ -175,50 +234,6 @@ values. Use the SHA-256 of the raw `outputs/panel/build_manifest.json` bytes (Po
 }
 ```
 
-- Each fold lists last training snapshot, first and last validation snapshots. Training expands
-  from panel entry. Purge training labels past each block start and validation outcomes past test
-  start. Use the same fixed final training cutoff and test period for every model.
-  Fit preprocessing inside folds. Freeze selection on A, then score B separately.
-- Include historical baselines, LogisticRegression and HistGradientBoosting variants. Use unique
-  IDs and one variant per model name and group. Use short ASCII identifiers starting with a letter
-  or digit, then letters, digits, dots, underscores or hyphens. List actual panel inputs.
-  Groups are `history` (advisory_history), `release` (release_maintenance) and `combined` (both).
-  For matched pairs keep history inputs and modelling procedure fixed. Use `probability` for
-  probabilities in [0,1] or `score` for ranks. Freeze one threshold per experiment in those units
-  before test, either `predefined` or from `validation`. Metadata cannot prove how fitting occurred.
+Use `python -m advisory_evaluation --demo` for synthetic examples. The `--final` command reuses an existing archive. Preserve it with the README. The original team's results and Member C's validation files remain unchanged.
 
-Use the portable handoff for the research comparison. Send both winners and their matched
-history-only runs using identical folds, hyperparameters and preprocessing rules. Include
-release-only variants where available. The standard benchmark saves the two combined fits
-and historical rules. Without matched fits the release contribution remains unresolved.
-
-### Interpretation and safeguards
-
-- AP (PR-AUC) sums precision weighted by recall increments. Lift divides AP by tier prevalence.
-  ROC AUC needs both classes. Rank within each quarter by descending score, then package name.
-  Average precision@10 over available slots and recall@10 over quarters with positives.
-  Tables include valid counts, @5/@20, yearly and prior-history subsets, and exclusion of positives
-  where all new advisory groups were backfilled. Undefined values are blank or null.
-- Decisions use score ≥ frozen cutoff. Reliability uses ten equal-width bins, Brier loss and
-  quarterly mean probabilities only for probability outputs. Paired differences are combined
-  minus history within family. Lower Brier is better. Percentile intervals resample packages
-  with replacement, keeping every quarter and repeated copy together across experiments.
-  See `config/evaluation.toml` for seed and draw counts. Few packages, rare outcomes, overlapping
-  windows and shared time shocks limit precision. Intervals condition on fitted predictions.
-- Model card — prioritise review of package-quarters for new disclosures over six months.
-  Tier A reflects retrospective popularity. Tier B was chosen for advisory volume and cannot
-  represent PyPI. Publication dates can be backfilled and recent labels incomplete. Absence of
-  disclosure gives no security guarantee.
-- Archive `outputs/evaluation/member_d/` with the README. It contains tables, figures, metrics JSON and
-  a manifest with settings, software, input fingerprints and table checksums. Repeated final runs
-  reuse that local archive even if inputs change. Keep it intact across clones. An interrupted
-  run before publication may need a retry. Check for active processes before removing a stale
-  lock. Keep the demo and fitted pipelines local.
-
-Submit the evaluator source, tests and settings along with this section and the
-`threadpoolctl` dependency. When merging Member C, retain their README additions and
-development dependencies. Keep the demo, validation pipelines and local locks out of Git.
-
-<!-- member-d:start -->
-Member D follow-up pending frozen inputs.
-<!-- member-d:end -->
+</details>

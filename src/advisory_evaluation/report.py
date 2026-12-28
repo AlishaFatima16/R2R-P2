@@ -51,8 +51,10 @@ def interval(row) -> str:
 def markdown(tables: dict, plan: dict) -> str:
     first, last = plan["test"]
     lines = [
-        f"### Held-out disclosures · {first} through {last}",
-        f"Frozen choice **{plan['selected']}**. Package bootstrap 95% intervals. "
+        f"### Advisory disclosures from {first} through {last}",
+        "",
+        f"The validation-selected model is **{plan['selected']}**. "
+        "AP intervals use the 95% package bootstrap. "
         "NA indicates an undefined or unavailable value.",
     ]
     models = {m["id"]: m for m in plan["models"]}
@@ -82,8 +84,8 @@ def markdown(tables: dict, plan: dict) -> str:
             ap = ci[(ci.tier == tier) & (ci.experiment == name) & (ci.metric == "ap")].iloc[0]
             values = [item.lift, item.roc_auc, item.precision10, item.recall10, item.brier, item.f1]
             lines.append(
-                f"| {name} ({meta['model_name']}, {meta['feature_group']}, "
-                f"{meta['policy']} ≥ {meta['threshold']}) | {interval(ap)} | "
+                f"| {name} ("
+                f"≥ {meta['threshold']:.4g}) | {interval(ap)} | "
                 + " | ".join(map(number, values))
                 + " |"
             )
@@ -97,8 +99,10 @@ def markdown(tables: dict, plan: dict) -> str:
         lines.extend(
             [
                 "",
-                f"Selected model captured positives in the top ten with mean recall "
-                f"{number(chosen.recall10)} over {chosen.valid_recall} eligible quarters. "
+                f"The top ten captured {chosen.recall10:.1%} of positive packages on average "
+                f"over {chosen.valid_recall} eligible quarters. At the validation cutoff, "
+                f"the model flagged {chosen.tp} positives and {chosen.fp} negatives, "
+                f"missing {chosen.fn} positives. "
                 f"Excluding {alt.excluded_backfill} backfill-only positives gives AP "
                 f"{number(alt.get('ap'))}.",
             ]
@@ -112,9 +116,8 @@ def markdown(tables: dict, plan: dict) -> str:
             )
         if pd.notna(chosen.brier):
             lines.append(
-                f"\nMean predicted risk {number(chosen.predicted)} against observed prevalence "
-                f"{number(chosen.prevalence)}. A constant at this period's observed rate "
-                f"has descriptive Brier loss {number(chosen.prevalence * (1 - chosen.prevalence))}."
+                f"\nMean forecast probability was {chosen.predicted:.1%} against "
+                f"{chosen.prevalence:.1%} observed. Brier loss was {number(chosen.brier)}."
             )
         paired = tables.get("ablation")
         if paired is not None:
@@ -148,8 +151,8 @@ def markdown(tables: dict, plan: dict) -> str:
     selected = tables["metrics"].set_index(["tier", "experiment"])
     a, b = [selected.loc[(tier, plan["selected"])] for tier in "AB"]
     lines.append(
-        f"\nTier B minus A for the frozen choice: prevalence "
-        f"{number(b.prevalence - a.prevalence)}, AP {number(b.ap - a.ap)}. "
+        f"\nFor the selected model, Tier B minus Tier A gives a prevalence difference of "
+        f"{number(b.prevalence - a.prevalence)} and an AP difference of {number(b.ap - a.ap)}. "
         "Tier B is selection-biased. These descriptive differences cannot "
         "establish generalisation to PyPI."
     )

@@ -65,7 +65,8 @@ def render(saved: Path, metadata: dict, regenerate: bool) -> str:
         require(name.isidentifier(), "Invalid table name")
         path = saved / "tables" / f"{name}.csv"
         require(
-            digest(path.read_bytes()) == expected, f"Damaged saved {name}. Restore archived files."
+            digest(path.read_bytes().replace(b"\r\n", b"\n")) == expected,
+            f"Damaged saved {name}. Restore archived files.",
         )
         tables[name] = pd.read_csv(
             path,
@@ -73,7 +74,9 @@ def render(saved: Path, metadata: dict, regenerate: bool) -> str:
             keep_default_na=False,
             na_values=[""],
         )
-    banner = "SYNTHETIC DEMO" if metadata["demo"] else "Held-out evaluation"
+    banner = "SYNTHETIC DEMO" if metadata["demo"] else "Evaluation"
+    if "benchmark" in metadata["plan"]:
+        banner = "Member C benchmark follow-up"
     if regenerate:
         with TemporaryDirectory(dir=saved) as tmp:
             figures(tables, Path(tmp), banner)
@@ -104,13 +107,19 @@ def render(saved: Path, metadata: dict, regenerate: bool) -> str:
     return report
 
 
-def reuse(regenerate: bool) -> None:
+def reuse(regenerate: bool, check_only: bool = False) -> None:
     marker = OUT / "manifest.json"
     require(marker.is_file(), "No complete official archive. Supply frozen inputs and run --final.")
     metadata = json.loads(marker.read_bytes())
     require(metadata["complete"] is True and metadata["demo"] is False, "Invalid official archive")
     print("Reusing completed run. No model or panel access.")
-    update(README, render(OUT, metadata, regenerate))
+    block = render(OUT, metadata, regenerate)
+    if check_only:
+        original = README.read_text(encoding="utf-8")
+        require(replace_block(original, block) == original, "README is stale. Run --report")
+        print("Archive and README verified. No rescoring required.")
+        return
+    update(README, block)
     print("README results current.")
 
 
@@ -120,8 +129,8 @@ def run(mode: str) -> None:
         return
     synthetic = mode == "demo"
     if mode == "check" and OUT.exists():
-        require((OUT / "manifest.json").is_file(), "Incomplete archive. Restore saved outputs.")
-        print("Archived results take precedence. --final will reuse that experiment.")
+        reuse(False, check_only=True)
+        return
     if not synthetic and not OUT.exists() and README.is_file():
         original = README.read_bytes().decode("utf-8")
         require(
